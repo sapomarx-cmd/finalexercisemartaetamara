@@ -85,10 +85,9 @@ Distance calibration was performed by pressing **Button A** on Micro:bit 2 to di
 
 [Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
-![Protótipo em uso](/media/componenti2.jpg)
+![Protótipo em uso](media/componenti2.jpg)
 
-**Vídeo:** [[link para YouTube / Vimeo, ou ficheiro em `media/`](https://youtu.be/kPNWC58SPP4?is=FZ1Ct1ct8vPeWpvx)]
-
+**Vídeo:** **Video:** [Watch demonstration video on YouTube](https://youtu.be/kPNWC58SPP4)
 ## Processo
 
 Iteration 1 (Ultrasonic sensor): Initially, we considered using an ultrasonic distance sensor attached to the chest with velcro. However, ultrasonic sensors detect any obstacle (walls, objects) and require both people to be facing each other directly.
