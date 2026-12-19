@@ -72,6 +72,9 @@ MICRO:BIT 2 (Meter):
 MICRO:BIT 3 (Wall):
   WHEN receiving "ON"  -> turn on LED strip in white
   WHEN receiving "OFF" -> turn off LED strip
+```
+
+### Calibration
 
 Distance calibration was performed by pressing **Button A** on Micro:bit 2 to display the real-time received signal strength (RSSI) on the LED matrix at different positions in the room.
 
@@ -81,21 +84,88 @@ Distance calibration was performed by pressing **Button A** on Micro:bit 2 to di
 | People close together (interaction zone) | > -65 |
 | **Chosen threshold (`soglia`)** | **-65** |
 
+### Code
 
-[Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
+The code for the three micro:bits was developed in **Microsoft MakeCode** (TypeScript/JavaScript), using the official `neopixel` extension on Micro:bit 3:
 
-![Protótipo em uso](/media/installazione.jpg) 
+<details>
+<summary><strong>1. Code — Micro:bit 1 (Person 1 — Beacon)</strong></summary>
 
-**Video:**
+```typescript
+radio.setGroup(1)
+radio.setTransmitPower(4)
+basic.showString("1")
 
-[![Watch demonstration video on YouTube](https://img.youtube.com/vi/kPNWC58SPP4/0.jpg)](https://youtu.be/kPNWC58SPP4)  
+basic.forever(function () {
+    radio.sendString("FARO")
+    basic.pause(200)
+})
+```
+</details>
 
-## Processo
+<details>
+<summary><strong>2. Code — Micro:bit 2 (Person 2 — Meter)</strong></summary>
 
-Iteration 1 (Ultrasonic sensor): Initially, we considered using an ultrasonic distance sensor attached to the chest with velcro. However, ultrasonic sensors detect any obstacle (walls, objects) and require both people to be facing each other directly.
-Iteration 2 (Radio signal between micro:bits): Switching to radio signal strength (RSSI) measurement between two micro:bits solved this issue: the devices only communicate with each other, ignore walls or objects, and work even when the people are not perfectly aligned, while also making the wearable modules lighter and more comfortable.
-Iteration 3 (Standalone power and wall mounting): To free the installation from the computer, the wearable modules were powered by AAA battery holders with velcro, and the wall module was connected to a smartphone USB charger, with the LED strip mounted to the wall using removable adhesive.
+```typescript
+let segnale = -128
+let soglia = -65
+radio.setGroup(1)
+basic.showString("2")
 
-## Uso de IA
+radio.onReceivedString(function (receivedString) {
+    if (receivedString == "FARO") {
+        segnale = radio.receivedPacket(RadioPacketProperty.SignalStrength)
+        if (segnale > soglia) {
+            radio.sendString("ON")
+            led.plot(2, 2)
+        } else {
+            radio.sendString("OFF")
+            led.unplot(2, 2)
+        }
+    }
+})
+
+input.onButtonPressed(Button.A, function () {
+    basic.showNumber(segnale)
+})
+```
+</details>
+
+<details>
+<summary><strong>3. Code — Micro:bit 3 (Wall — LED Strip)</strong></summary>
+
+```typescript
+radio.onReceivedString(function (receivedString) {
+    if (receivedString == "ON") {
+        strip.showColor(neopixel.colors(NeoPixelColors.White))
+    } else if (receivedString == "OFF") {
+        strip.clear()
+        strip.show()
+    }
+})
+
+let strip: neopixel.Strip = null
+strip = neopixel.create(DigitalPin.P0, 30, NeoPixelMode.RGB)
+strip.setBrightness(40)
+strip.clear()
+strip.show()
+radio.setGroup(1)
+basic.showString("3")
+```
+</details>
+
+## Prototype Record
+
+![Prototype in use](media/componenti2.jpg)
+
+**Video:** [Watch demonstration video on YouTube](https://youtu.be/kPNWC58SPP4)
+
+## Process
+
+- **Iteration 1 (Ultrasonic sensor):** Initially, we considered using an ultrasonic distance sensor attached to the chest with velcro. However, ultrasonic sensors detect any obstacle (walls, objects) and require both people to be facing each other directly.
+- **Iteration 2 (Radio signal between micro:bits):** Switching to radio signal strength (RSSI) measurement between two micro:bits solved this issue: the devices only communicate with each other, ignore walls or objects, and work even when the people are not perfectly aligned, while also making the wearable modules lighter and more comfortable.
+- **Iteration 3 (Standalone power and wall mounting):** To free the installation from the computer, the wearable modules were powered by AAA battery holders with velcro, and the wall module was connected to a smartphone USB charger, with the LED strip mounted to the wall using removable adhesive.
+
+## Use of AI
 
 Artificial intelligence (Gemini) was used to assist in exploring the wireless radio signal (RSSI) architecture, structuring the MakeCode scripts for the three micro:bits, and drafting/organizing this documentation.
