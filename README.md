@@ -2,7 +2,7 @@
 
 > An interactive installation that illuminates a strip of light on the wall when two people approach each other in the dark, making human connection visible through physical proximity.
 
-![Fotografia principal do protótipo](media/foto-principal.jpg)
+![Fotografia principal do protótipo](/media/esempio.jpg)
 
 **Dupla:** [Marta Saporiti] · [Tamara Payer]\
 **Turma:** [TJ]\
