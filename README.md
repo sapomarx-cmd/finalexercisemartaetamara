@@ -3,7 +3,6 @@
 > An interactive installation that illuminates a strip of light on the wall when two people approach each other in the dark, making human connection visible through physical proximity.
 
 ![Fotografia principal do protótipo](/media/esempio.jpg) 
-
 **Dupla:** [Marta Saporiti] · [Tamara Payer]\
 **Turma:** [TJ]\
 **Design de Inovação · Exercício Final de Computação Física · ESELx 2026/27**
@@ -85,9 +84,11 @@ Distance calibration was performed by pressing **Button A** on Micro:bit 2 to di
 
 [Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
-![Prototype in use](/media/componenti2.jpg)
+![Protótipo em uso](/media/installazione.jpg) 
 
-**Video:** [Watch demonstration video on YouTube](https://youtu.be/kPNWC58SPP4) 
+**Video:**
+
+[![Watch demonstration video on YouTube](https://img.youtube.com/vi/kPNWC58SPP4/0.jpg)](https://youtu.be/kPNWC58SPP4)  
 
 ## Processo
 
