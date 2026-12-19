@@ -19,7 +19,7 @@ The project has an artistic and expressive intention: inviting participants to b
 
 - **[Scott Snibbe — *Boundary Functions* (1998)](https://www.snibbe.com/art/boundaryfunctions)** — Conceptual reference on how interactive technology can visualize invisible boundaries and spatial relationships between people in the same space. Explores personal space and human connection through projected light, showing that distance and boundaries only exist in relation to another presence.  
 
-![Referência visual](media/referencia-01.jpg)
+![Referência visual](/media/reference.png)
 
 ## c) Inputs / Outputs
 
@@ -41,7 +41,7 @@ The system is divided into three wireless modules:
 2. **Person 2 :** micro:bit 2 connected to the AAA battery holder, attached to the chest with velcro.
 3. **Wall (Installation):** micro:bit 3 mounted on the Grove Shield, powered by a USB wall charger and connected to the NeoPixel strip.
 
-![Esquema do circuito](media/esquema.png)
+![Esquema do circuito](/media/schema.jpeg)
 
 | Pino do Arduino | Ligado a |
 | micro:bit 3 Pin (Grove Shield) | Connected to |
@@ -85,9 +85,9 @@ Distance calibration was performed by pressing **Button A** on Micro:bit 2 to di
 
 [Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
-![Protótipo em uso](media/prototipo-01.jpg)
+![Protótipo em uso](/media/componenti1.jpg)(/media/componenti2.jpg)
 
-**Vídeo:** [link para YouTube / Vimeo, ou ficheiro em `media/`]
+**Vídeo:** (https://youtu.be/kPNWC58SPP4?is=FZ1Ct1ct8vPeWpvx) 
 
 ## Processo
 
@@ -98,14 +98,3 @@ Iteration 3 (Standalone power and wall mounting): To free the installation from 
 ## Uso de IA
 
 Artificial intelligence (Gemini) was used to assist in exploring the wireless radio signal (RSSI) architecture, structuring the MakeCode scripts for the three micro:bits, and drafting/organizing this documentation.
-
----
-
-## Como reproduzir este projeto
-
-1. Clonar o repositório e abri-lo no VSCode com a extensão **PlatformIO** (**PIO Home → Projects → Add Existing**).
-2. Montar o circuito segundo o [esquema](#esquema-do-circuito).
-3. Ligar o Arduino por USB e fazer **Upload**.
-4. Abrir o **Serial Monitor** (9600 baud) para ver os valores lidos.
-
-Guia completo: [Computação Física com Arduino](https://hacktoimprove.com/classes/Recursos/ComputacaoFisicaArduino/)
