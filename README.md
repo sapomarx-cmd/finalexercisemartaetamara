@@ -85,7 +85,7 @@ Distance calibration was performed by pressing **Button A** on Micro:bit 2 to di
 
 [Fotografias do protótipo e vídeo de demonstração (máx. 60 s).]
 
-![Protótipo em uso](/media/componenti1.jpg)(/media/componenti2.jpg)
+![Protótipo em uso](/media/componenti2.jpg)
 
 **Vídeo:** (https://youtu.be/kPNWC58SPP4?is=FZ1Ct1ct8vPeWpvx) 
 
